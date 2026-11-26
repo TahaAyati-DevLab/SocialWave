@@ -9,6 +9,7 @@ const cookieParser = require("cookie-parser")
 
 const authRoute = require("./modules/auth/auth.routes.js")
 const postRoute = require("./modules/post/post.route.js")
+const pageRouter = require("./modules/page/page.route.js")
 
 app.use(express.urlencoded({ limit: "50mb", extended: true }))
 app.use(express.json({ limit: "50mb" }))
@@ -41,6 +42,7 @@ app.get("/", (req, res) => {
 
 app.use("/auth", authRoute)
 app.use("/post",postRoute)
+app.use("/page",pageRouter)
 
 app.use((req, res) => {
     console.log("Page Not Found :|", req.path)
